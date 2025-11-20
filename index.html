@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>BookHaven — Playful Bookstore</title>
+	<meta name="description" content="BookHaven — a playful, modern bookstore UI demo with micro-interactions and animations." />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script defer src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+	<script defer src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+	<script defer src="https://unpkg.com/gsap@3/dist/Flip.min.js"></script>
+	<script defer src="app.js"></script>
+</head>
+<body>
+	<a class="skip-link" href="#home">Skip to content</a>
+	<header class="nav" id="nav">
+		<div class="nav-inner container">
+			<a class="brand" href="#">BookHaven</a>
+			<nav class="nav-links" role="navigation" aria-label="Main">
+				<a href="#explore">Explore</a>
+				<a href="#categories">Categories</a>
+				<a href="#bestsellers">Bestsellers</a>
+			</nav>
+			<div class="nav-actions">
+				<button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+				<div class="search-wrap">
+					<input id="search" class="search" type="search" placeholder="Search books, authors, moods..." aria-label="Search books">
+					<div id="suggestions" class="suggestions" role="listbox" aria-hidden="true"></div>
+				</div>
+				<button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-controls="cartDrawer" aria-expanded="false">🛒 <span id="cartCount" class="badge" aria-live="polite">0</span></button>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero container" id="home" role="region" aria-label="Hero">
+			<div class="hero-left">
+				<h1 class="hero-title">Find your next great escape at <span class="accent">BookHaven</span></h1>
+				<p class="lead">Soft pastels, playful motion, and curated reads — discover books by mood and moment.</p>
+				<div class="hero-search">
+					<input id="heroSearch" class="pill" placeholder="Search for 'cozy mysteries', 'space opera'..." aria-label="Hero search">
+					<button class="cta" id="exploreBtn">Explore</button>
+				</div>
+				<div class="moods" id="moods">
+					<!-- Mood chips populated by JS -->
+				</div>
+			</div>
+			<div class="hero-right">
+				<div class="floating-books" id="floatingBooks">
+					<!-- SVG books will be injected here -->
+				</div>
+			</div>
+		</section>
+
+		<section class="collections container" id="explore" role="region" aria-label="Featured Collections">
+			<h2>Featured Collections</h2>
+			<div class="collection-grid" id="collectionsGrid">
+				<!-- Cards injected by JS -->
+			</div>
+		</section>
+
+		<section class="bestsellers container" id="bestsellers" role="region" aria-label="Bestsellers">
+			<h2>Bestsellers</h2>
+			<div class="carousel" id="carousel" aria-live="polite">
+				<!-- Carousel items injected by JS -->
+			</div>
+		</section>
+
+		<section class="categories container" id="categories" role="region" aria-label="Categories">
+			<h2>Categories</h2>
+			<div class="category-grid" id="categoryGrid">
+				<!-- Category cards injected by JS -->
+			</div>
+		</section>
+
+		<section class="newsletter container" id="newsletter" role="region" aria-label="Newsletter signup">
+			<h2>Join the BookHaven Letter</h2>
+			<p>Get tailored picks, early drops, and playful surprises.</p>
+			<div class="newsletter-form">
+				<input id="email" placeholder="you@booklover.com" type="email" aria-label="Email address">
+				<button id="signup">Sign up</button>
+			</div>
+		</section>
+	</main>
+
+	<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+		<div class="cart-header">
+			<h3>Your Cart</h3>
+			<button id="closeCart" aria-label="Close cart">✕</button>
+		</div>
+		<div class="cart-items" id="cartItems">Empty cart — add some magic!</div>
+		<div class="cart-footer">
+			<div class="summary">
+				<div>Subtotal</div>
+				<div id="subtotal">$0.00</div>
+			</div>
+			<button id="checkoutBtn" class="cta">Checkout</button>
+		</div>
+	</aside>
+
+	<div id="productModal" class="modal" aria-hidden="true">
+		<div class="modal-inner" role="dialog" aria-modal="true">
+			<button class="modal-close" id="modalClose" aria-label="Close product">✕</button>
+			<div id="productContent"></div>
+		</div>
+	</div>
+
+	<div id="confettiLayer" aria-hidden="true"></div>
+
+	<footer class="site-footer">
+		<div class="container">
+			<div>© BookHaven — playful bookstore demo</div>
+			<div>Made with ❤️ for readers</div>
+		</div>
+	</footer>
+</body>
+</html>
